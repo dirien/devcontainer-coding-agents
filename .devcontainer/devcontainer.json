@@ -1,0 +1,67 @@
+{
+  "name": "Coding Agent Sandbox",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": { "version": "latest" },
+    "ghcr.io/devcontainers/features/python:1": { "version": "latest" },
+    "ghcr.io/devcontainers/features/go:1": { "version": "latest" },
+    "ghcr.io/devcontainers/features/github-cli:1": { "version": "latest" },
+    "ghcr.io/anthropics/devcontainer-features/claude-code:1.0": {},
+    "ghcr.io/devcontainers/features/copilot-cli:1": {},
+    "ghcr.io/dirien/devcontainer-features/opencode:0": { "version": "1.2.27" },
+    "ghcr.io/devcontainers/features/kubectl-helm-minikube:1": {
+      "helm": "latest",
+      "kubectl": "latest",
+      "minikube": "none"
+    },
+    "ghcr.io/dirien/devcontainer-features/yaah:0": { "version": "0.2.0" },
+    "ghcr.io/dirien/devcontainer-feature-codex/codex:0": {}
+  },
+
+  "postStartCommand": {
+    "fix-claude-perms": "sudo chown -R vscode:vscode /home/vscode/.claude"
+  },
+
+  "postCreateCommand": {
+    "lsp-tools": "npm install -g prettier typescript typescript-language-server pyright",
+    "yaah-generate": "yaah generate",
+    "ruff": "pip install ruff",
+    "golangci-lint": "curl -sSfL https://raw.githubusercontent.com/golangci/golangci-lint/HEAD/install.sh | sudo sh -s -- -b /usr/local/bin",
+    "gopls": "go install golang.org/x/tools/gopls@latest && sudo cp $(go env GOPATH)/bin/gopls /usr/local/bin/gopls",
+    "banner": "echo '[ -f \"${containerWorkspaceFolder}/.devcontainer/banner.sh\" ] && bash \"${containerWorkspaceFolder}/.devcontainer/banner.sh\"' >> ~/.bashrc"
+  },
+
+  "forwardPorts": [19999, 4096, 4097, 3000, 8000, 8080],
+  "portsAttributes": {
+    "19999": { "label": "Claude Code OAuth" },
+    "4096": { "label": "OpenCode API" },
+    "4097": { "label": "OpenCode Web" },
+    "3000": { "label": "Dev Server" },
+    "8000": { "label": "Dev Server Alt" },
+    "8080": { "label": "Dev Server Alt 2" }
+  },
+  "otherPortsAttributes": { "onAutoForward": "silent" },
+
+  "containerEnv": {
+    "NODE_OPTIONS": "--dns-result-order=ipv4first"
+  },
+
+  "remoteEnv": {
+    "ANTHROPIC_API_KEY": "${localEnv:ANTHROPIC_API_KEY}",
+    "OPENAI_API_KEY": "${localEnv:OPENAI_API_KEY}",
+    "GITHUB_TOKEN": "${localEnv:GITHUB_TOKEN}",
+    "PULUMI_ACCESS_TOKEN": "${localEnv:PULUMI_ACCESS_TOKEN}"
+  },
+
+  "mounts": ["source=claude-config,target=/home/vscode/.claude,type=volume"],
+
+  "customizations": {
+    "vscode": {
+      "extensions": ["github.copilot", "github.copilot-chat", "anthropic.claude-code"],
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "bash"
+      }
+    }
+  }
+}
