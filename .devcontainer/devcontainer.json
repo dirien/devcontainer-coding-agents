@@ -15,7 +15,7 @@
       "kubectl": "latest",
       "minikube": "none"
     },
-    "ghcr.io/dirien/devcontainer-features/yaah:0": { "version": "0.2.0" },
+    "ghcr.io/dirien/devcontainer-features/yaah:0": { "version": "0.2.2" },
     "ghcr.io/dirien/devcontainer-feature-codex/codex:0": {}
   },
 
