@@ -43,7 +43,7 @@ docs/tools-and-skills.md        # Canonical reference: all agents, skills, hooks
 
 ## Key Configuration
 
-**Features**: node, python, go, github-cli, claude-code, copilot-cli, opencode, kubectl+helm, yaah (v0.2.0), codex — see `devcontainer.json`
+**Features**: node, python, go, github-cli, claude-code, copilot-cli, opencode, kubectl+helm, yaah (v0.2.2), codex — see `devcontainer.json`
 
 **Env vars** (forwarded from host): `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `GITHUB_TOKEN`, `PULUMI_ACCESS_TOKEN`
 

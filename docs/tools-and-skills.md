@@ -26,7 +26,7 @@ All installed via devcontainer features at latest versions.
 | GitHub CLI (`gh`) | Devcontainer feature |
 | kubectl | Devcontainer feature |
 | Helm | Devcontainer feature |
-| YAAH (Yet Another Agent Harness) | Devcontainer feature (`ghcr.io/dirien/devcontainer-features/yaah:0`) — v0.2.0 |
+| YAAH (Yet Another Agent Harness) | Devcontainer feature (`ghcr.io/dirien/devcontainer-features/yaah:0`) — v0.2.2 |
 
 Minikube is not installed by default (set to `none` in the feature config). Enable it by changing `"minikube": "none"` to `"minikube": "latest"` in `devcontainer.json`.
 

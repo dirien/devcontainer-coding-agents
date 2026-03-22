@@ -13,7 +13,7 @@ Claude Code, GitHub Copilot (VS Code extension + CLI), OpenCode, Codex
 
 **Linters and language servers:** Ruff, golangci-lint, gopls, Prettier, Pyright, TypeScript language server
 
-**Agent harness:** yaah v0.2.0 — generates skills, agents, hooks, and MCP server config for all four agents via `yaah generate`. See [docs/tools-and-skills.md](docs/tools-and-skills.md) for the full list.
+**Agent harness:** yaah v0.2.2 — generates skills, agents, hooks, and MCP server config for all four agents via `yaah generate`. See [docs/tools-and-skills.md](docs/tools-and-skills.md) for the full list.
 
 ## Prerequisites
 
