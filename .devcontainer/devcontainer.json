@@ -9,14 +9,15 @@
     "ghcr.io/devcontainers/features/github-cli:1": { "version": "latest" },
     "ghcr.io/anthropics/devcontainer-features/claude-code:1.0": {},
     "ghcr.io/devcontainers/features/copilot-cli:1": {},
-    "ghcr.io/dirien/devcontainer-features/opencode:0": { "version": "1.2.27" },
+    "ghcr.io/dirien/devcontainer-features/opencode:0": { "version": "1.3.13" },
     "ghcr.io/devcontainers/features/kubectl-helm-minikube:1": {
       "helm": "latest",
       "kubectl": "latest",
       "minikube": "none"
     },
-    "ghcr.io/dirien/devcontainer-features/yaah:0": { "version": "0.2.2" },
-    "ghcr.io/dirien/devcontainer-feature-codex/codex:0": {}
+    "ghcr.io/dirien/devcontainer-feature-yaah/yaah:0": { "version": "0.3.3" },
+    "ghcr.io/dirien/devcontainer-feature-codex/codex:0": {},
+    "ghcr.io/dirien/devcontainer-feature-pulumi/pulumi:0": {}
   },
 
   "postStartCommand": {

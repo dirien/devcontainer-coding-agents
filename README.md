@@ -9,11 +9,13 @@ Claude Code, GitHub Copilot (VS Code extension + CLI), OpenCode, Codex
 
 **Languages:** Node.js, Python, Go (all latest)
 
-**Infrastructure tools:** kubectl, Helm, GitHub CLI
+**Infrastructure tools:** kubectl, Helm, Pulumi CLI, GitHub CLI
 
 **Linters and language servers:** Ruff, golangci-lint, gopls, Prettier, Pyright, TypeScript language server
 
-**Agent harness:** yaah v0.2.2 — generates skills, agents, hooks, and MCP server config for all four agents via `yaah generate`. See [docs/tools-and-skills.md](docs/tools-and-skills.md) for the full list.
+**Agent harness:** yaah v0.3.3 — generates skills, agents, hooks, and MCP server config for all four agents via `yaah generate`. See [docs/tools-and-skills.md](docs/tools-and-skills.md) for the full list.
+
+**Docker AI Sandbox:** A lightweight standalone image (`docker-sandbox/Dockerfile`) based on `claude-code-minimal` with kubectl, helm, and pulumi pre-installed. Test with `sbx run --template docker.io/dirien/sandbox-claude-iac:latest claude`.
 
 ## Prerequisites
 
