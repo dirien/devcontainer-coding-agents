@@ -26,7 +26,8 @@ All installed via devcontainer features at latest versions.
 | GitHub CLI (`gh`) | Devcontainer feature |
 | kubectl | Devcontainer feature |
 | Helm | Devcontainer feature |
-| YAAH (Yet Another Agent Harness) | Devcontainer feature (`ghcr.io/dirien/devcontainer-features/yaah:0`) — v0.2.2 |
+| YAAH (Yet Another Agent Harness) | Devcontainer feature (`ghcr.io/dirien/devcontainer-feature-yaah/yaah:0`) — v0.3.3 |
+| Pulumi CLI | Devcontainer feature (`ghcr.io/dirien/devcontainer-feature-pulumi/pulumi:0`) |
 
 Minikube is not installed by default (set to `none` in the feature config). Enable it by changing `"minikube": "none"` to `"minikube": "latest"` in `devcontainer.json`.
 
@@ -45,7 +46,7 @@ Minikube is not installed by default (set to `none` in the feature config). Enab
 
 All skills, agents, hooks, and MCP servers are baked into the [yaah](https://github.com/dirien/yet-another-agent-harness) binary and generated via `yaah generate` in `postCreateCommand`. This produces config for all four agents (Claude, OpenCode, Codex, Copilot) automatically.
 
-To generate config for a specific agent only: `yaah generate --agent claude`
+To generate config for a specific agent only: `yaah generate -a claude`
 
 ### Pulumi skills (from `pulumi/agent-skills`)
 
